@@ -1,0 +1,72 @@
+# Open apps, websites, folders and files. Python standard library only.
+# Nothing from the arguments is run as a shell command: apps come from the
+# Start Menu, and everything opens with os.startfile / explorer.exe.
+# Set LAUNCHER_DRY_RUN=1 to report what would open instead of opening it.
+name = "launcher"
+display_name = "Open Apps & Files"
+description = "Open apps, websites, folders and files by name."
+command = ["python3", "launcher.py"]
+command_windows = ["python", "launcher.py"]
+timeout_secs = 15
+version = "0.1.0"
+keywords = ["open", "launch", "start", "run", "app", "program", "website", "browser", "folder",
+            "downloads", "documents", "desktop", "file", "find", "where is", "search files"]
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/launcher"
+
+[[tools]]
+name = "open_app"
+description = "Open an installed app or program by name, like Notepad, Calculator or Chrome."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["name"]
+[tools.parameters.properties.name]
+type = "string"
+description = "App name, e.g. notepad, calculator, chrome, spotify"
+
+[[tools]]
+name = "open_website"
+description = "Open a website in the browser, or search the web if it isn't a web address."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["url_or_name"]
+[tools.parameters.properties.url_or_name]
+type = "string"
+description = "A web address (example.com), a site name (youtube, gmail), or words to search for"
+
+[[tools]]
+name = "open_folder"
+description = "Open a folder such as Downloads, Documents or Desktop in File Explorer."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["name"]
+[tools.parameters.properties.name]
+type = "string"
+description = "downloads, documents, desktop, pictures, music, videos, home, or a full folder path"
+
+[[tools]]
+name = "find_file"
+description = "Find files by name in the user's Desktop, Documents and Downloads folders."
+[tools.parameters]
+type = "object"
+required = ["query"]
+[tools.parameters.properties.query]
+type = "string"
+description = "Words from the file name, e.g. 'budget 2026' or 'resume pdf'"
+
+[[tools]]
+name = "open_file"
+description = "Open a document, picture, song or video by its path or by words from its name."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["file"]
+[tools.parameters.properties.file]
+type = "string"
+description = "Full file path, or words from the file name to search for"

@@ -9,6 +9,18 @@ command = ["python3", "spotify.py"]
 command_windows = ["python", "spotify.py"]
 timeout_secs = 20
 
+display_name = "Spotify"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/spotify"
+
+[[credits]]
+name = "Spotify Web API"
+url = "https://developer.spotify.com/documentation/web-api"
+note = "Playback and library data. Not affiliated with or endorsed by Spotify."
+
 [[tools]]
 name = "play"
 description = "Play a song, artist, album or playlist on Spotify by name, or resume if no query."

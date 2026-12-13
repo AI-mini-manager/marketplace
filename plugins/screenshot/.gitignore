@@ -1,0 +1,6 @@
+# User data: model settings (may name API key variables) and any screenshots kept here
+settings.json
+settings.json.tmp
+screenshots/
+Screenshot *.png
+__pycache__/

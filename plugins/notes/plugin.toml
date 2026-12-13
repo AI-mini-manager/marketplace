@@ -1,0 +1,105 @@
+# Notes and to-do lists kept as plain markdown files on your computer
+# (default: Documents\Assistant Notes). Python standard library only.
+# Change the folder with the NOTES_DIR environment variable or settings.json.
+name = "notes"
+description = "Notes and to-do lists saved as markdown files"
+command = ["python3", "notes.py"]
+command_windows = ["python", "notes.py"]
+timeout_secs = 15
+version = "0.1.0"
+keywords = ["note", "notes", "write down", "remember", "todo", "to-do", "task", "checklist", "shopping list", "list"]
+
+display_name = "Notes & To-dos"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/notes"
+
+[[tools]]
+name = "add_note"
+description = "Save a note; with a title of an existing note, add the text to that note."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["text"]
+[tools.parameters.properties.text]
+type = "string"
+description = "What to write in the note"
+[tools.parameters.properties.title]
+type = "string"
+description = "Optional note title, e.g. Gift ideas"
+
+[[tools]]
+name = "find_notes"
+description = "Search the user's notes and to-do lists for words, or list all notes if the query is empty."
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.query]
+type = "string"
+description = "Words to look for, e.g. wifi password"
+
+[[tools]]
+name = "read_note"
+description = "Read the full text of one note by its title."
+[tools.parameters]
+type = "object"
+required = ["title"]
+[tools.parameters.properties.title]
+type = "string"
+description = "The note title, or part of it"
+
+[[tools]]
+name = "add_todo"
+description = "Add an item to a to-do list, such as the shopping list."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["text"]
+[tools.parameters.properties.text]
+type = "string"
+description = "The item to add, e.g. buy milk"
+[tools.parameters.properties.list]
+type = "string"
+description = "List name, e.g. shopping (default: todo)"
+
+[[tools]]
+name = "list_todos"
+description = "Show the items on a to-do list, numbered."
+direct_answer = true
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.list]
+type = "string"
+description = "List name, e.g. shopping, or all for every list (default: todo)"
+[tools.parameters.properties.include_done]
+type = "boolean"
+description = "Also show items already done (default false)"
+
+[[tools]]
+name = "complete_todo"
+description = "Tick off a to-do item as done."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["item"]
+[tools.parameters.properties.item]
+type = "string"
+description = "The item's number from list_todos, or words from it"
+[tools.parameters.properties.list]
+type = "string"
+description = "List name (default: todo)"
+
+[[tools]]
+name = "delete_todo"
+description = "Remove an item from a to-do list completely."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["item"]
+[tools.parameters.properties.item]
+type = "string"
+description = "The item's number from list_todos, or words from it"
+[tools.parameters.properties.list]
+type = "string"
+description = "List name (default: todo)"

@@ -1,0 +1,32 @@
+# Read the text the user copied, or copy text for them. Python standard library only.
+# The assistant's own model does the summarizing or translating of what it reads.
+# Set CLIPBOARD_DRY_RUN=1 to make set_clipboard report what it would copy instead.
+name = "clipboard"
+display_name = "Clipboard"
+description = "Read what you copied, or copy an answer to the clipboard."
+command = ["python3", "clipboard.py"]
+command_windows = ["python", "clipboard.py"]
+timeout_secs = 10
+version = "0.1.0"
+keywords = ["clipboard", "copy", "paste", "copied", "what I copied", "summarize this",
+            "translate this", "explain this", "copy that"]
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/clipboard"
+
+[[tools]]
+name = "get_clipboard"
+description = "Read the text the user copied, to summarize, translate or explain it."
+
+[[tools]]
+name = "set_clipboard"
+description = "Copy text to the clipboard so the user can paste it, e.g. 'copy that answer'."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["text"]
+[tools.parameters.properties.text]
+type = "string"
+description = "The exact text to copy"

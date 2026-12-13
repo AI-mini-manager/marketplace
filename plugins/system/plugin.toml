@@ -1,0 +1,74 @@
+# Exact volume and brightness, battery, lock, sleep and system info.
+# Python standard library only (ctypes on Windows; no comtypes or psutil).
+# Volume up/down/mute keys live in the media plugin; this one sets exact levels.
+# Set SYSTEM_DRY_RUN=1 to report what lock_screen, sleep, set_volume and
+# set_brightness would do instead of doing it.
+name = "system"
+display_name = "System Controls"
+description = "Set exact volume and brightness, check battery, lock or sleep the PC."
+command = ["python3", "system.py"]
+command_windows = ["python", "system.py"]
+timeout_secs = 15
+version = "0.1.0"
+keywords = ["volume", "sound level", "brightness", "screen", "battery", "charge", "lock",
+            "sleep", "computer", "pc", "cpu", "memory", "ram", "disk space", "uptime"]
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/system"
+
+[[tools]]
+name = "set_volume"
+description = "Set the system volume to an exact level from 0 to 100."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["level"]
+[tools.parameters.properties.level]
+type = "integer"
+minimum = 0
+maximum = 100
+description = "Volume percent, 0-100"
+
+[[tools]]
+name = "get_volume"
+description = "Tell the current system volume level and whether it is muted."
+direct_answer = true
+
+[[tools]]
+name = "set_brightness"
+description = "Set the screen brightness from 0 to 100 (laptop and tablet screens)."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["level"]
+[tools.parameters.properties.level]
+type = "integer"
+minimum = 0
+maximum = 100
+description = "Brightness percent, 0-100"
+
+[[tools]]
+name = "get_brightness"
+description = "Tell the current screen brightness (laptop and tablet screens)."
+direct_answer = true
+
+[[tools]]
+name = "battery"
+description = "Tell the battery level, whether it is charging and how much time is left."
+direct_answer = true
+
+[[tools]]
+name = "lock_screen"
+description = "Lock the computer right away."
+direct_answer = true
+
+[[tools]]
+name = "sleep"
+description = "Put the computer to sleep."
+direct_answer = true
+
+[[tools]]
+name = "system_info"
+description = "Report CPU use, memory use, free disk space and how long the computer has been on."

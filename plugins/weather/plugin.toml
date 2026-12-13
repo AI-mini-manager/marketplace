@@ -1,0 +1,59 @@
+# Weather plugin (Python, standard library only, no API key).
+# Data from Open-Meteo (forecast + geocoding). Without a city it uses your
+# home city (WEATHER_CITY or settings.json) or, failing that, an approximate
+# location from your IP address (ipwho.is).
+name = "weather"
+display_name = "Weather"
+description = "Current weather and forecasts for any city"
+version = "0.1.0"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/weather"
+keywords = ["weather", "forecast", "temperature", "rain", "umbrella", "sunny", "snow", "wind", "hot", "cold", "outside", "tomorrow", "week"]
+command = ["python3", "main.py"]
+command_windows = ["python", "main.py"]
+timeout_secs = 20
+
+[[credits]]
+name = "Open-Meteo"
+url = "https://open-meteo.com/"
+note = "Weather forecast and geocoding APIs. Weather data by Open-Meteo.com, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); attribution with a link to open-meteo.com is required. Free API is for non-commercial use, under 10,000 calls per day."
+
+[[credits]]
+name = "GeoNames"
+url = "https://www.geonames.org/"
+note = "Place names behind the Open-Meteo geocoding API, licensed CC BY 4.0."
+
+[[credits]]
+name = "ipwho.is"
+url = "https://ipwhois.io/"
+note = "Approximate location from your IP address, used only when no city is given or set. Free tier without a key: 1,000 requests per day; no attribution required."
+
+[[tools]]
+name = "current_weather"
+description = "Get the weather right now for a city, or for the user's home location if no city is given."
+direct_answer = false
+[tools.parameters]
+type = "object"
+required = []
+[tools.parameters.properties.city]
+type = "string"
+description = "City name, optionally with country, like 'Paris' or 'Paris, France'. Leave out for the user's home location."
+
+[[tools]]
+name = "forecast"
+description = "Get the daily weather forecast (conditions, high and low, rain chance, wind) for the next few days."
+direct_answer = false
+[tools.parameters]
+type = "object"
+required = []
+[tools.parameters.properties.city]
+type = "string"
+description = "City name, optionally with country, like 'Paris' or 'Paris, France'. Leave out for the user's home location."
+[tools.parameters.properties.days]
+type = "integer"
+minimum = 1
+maximum = 7
+description = "Number of days starting today (1-7, default 3). Use 2 for tomorrow."

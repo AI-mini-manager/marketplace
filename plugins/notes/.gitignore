@@ -1,0 +1,4 @@
+# Your own settings; never part of the repo. (Notes themselves are saved
+# outside this folder, in Documents\Assistant Notes by default.)
+settings.json
+__pycache__/

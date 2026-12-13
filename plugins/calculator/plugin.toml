@@ -1,0 +1,72 @@
+# Calculator & Converter plugin (Python, standard library only).
+# Math uses a safe AST-based evaluator (never eval/exec). Currency rates come
+# from Frankfurter (no API key) and are cached for 12 hours in
+# rates_cache.json (git-ignored).
+name = "calculator"
+display_name = "Calculator & Converter"
+description = "Math, unit conversions and currency exchange"
+version = "0.1.0"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/calculator"
+keywords = ["calculate", "math", "plus", "minus", "times", "divided", "percent", "tip", "square root", "convert", "how many", "miles", "km", "pounds", "kg", "fahrenheit", "celsius", "currency", "exchange rate", "dollars", "euros"]
+command = ["python3", "main.py"]
+command_windows = ["python", "main.py"]
+timeout_secs = 15
+
+[[credits]]
+name = "Frankfurter"
+url = "https://frankfurter.dev/"
+note = "Free exchange rate API, no key. Open source (MIT). Rates are reference rates published by central banks and official sources, including the European Central Bank; ECB data may be reused with the source acknowledged. Reference rates, not trading rates."
+
+[[credits]]
+name = "European Central Bank"
+url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+note = "Euro foreign exchange reference rates, one of the sources Frankfurter uses. Free reuse with the source (ECB) acknowledged."
+
+[[tools]]
+name = "calculate"
+description = "Calculate a math expression, like '2 * (3 + 4)', 'sqrt(144)', '15% of 80' or '2^10'."
+direct_answer = false
+[tools.parameters]
+type = "object"
+required = ["expression"]
+[tools.parameters.properties.expression]
+type = "string"
+description = "The math to do, using numbers, + - * / ^ % and functions like sqrt, sin, cos, log, ln, round, factorial"
+
+[[tools]]
+name = "convert_units"
+description = "Convert a value between units of length, weight, volume, temperature, speed, area, time or data size."
+direct_answer = false
+[tools.parameters]
+type = "object"
+required = ["value", "from_unit", "to_unit"]
+[tools.parameters.properties.value]
+type = "number"
+description = "The amount to convert"
+[tools.parameters.properties.from_unit]
+type = "string"
+description = "Unit to convert from, like km, miles, lb, kg, F, C, mph, cups, GB"
+[tools.parameters.properties.to_unit]
+type = "string"
+description = "Unit to convert to, like km, miles, lb, kg, F, C, mph, cups, GB"
+
+[[tools]]
+name = "convert_currency"
+description = "Convert an amount of money from one currency to another using today's exchange rates."
+direct_answer = false
+[tools.parameters]
+type = "object"
+required = ["amount", "from", "to"]
+[tools.parameters.properties.amount]
+type = "number"
+description = "The amount of money"
+[tools.parameters.properties.from]
+type = "string"
+description = "Currency to convert from, as a 3-letter code like USD, EUR, GBP, JPY, ILS"
+[tools.parameters.properties.to]
+type = "string"
+description = "Currency to convert to, as a 3-letter code like USD, EUR, GBP, JPY, ILS"

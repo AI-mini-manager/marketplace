@@ -9,6 +9,13 @@ timeout_secs = 10
 version = "0.1.0"
 keywords = ["music", "pause", "play", "resume", "skip", "volume", "mute"]
 
+display_name = "Media Controls"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/media"
+
 [[tools]]
 name = "play_pause"
 description = "Pause or resume whatever music or video is playing."

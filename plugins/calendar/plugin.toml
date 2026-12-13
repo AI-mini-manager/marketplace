@@ -1,0 +1,55 @@
+# Calendar plugin (Python, standard library only). Read-only.
+# One-time setup: add your calendar's private iCal (ICS) address with
+#   python calendar_plugin.py add <url> [name]
+# See README.md in this folder.
+name = "calendar"
+display_name = "Calendar"
+description = "See what's on your Google or Outlook calendar today, tomorrow or this week."
+version = "0.1.0"
+keywords = ["calendar", "schedule", "agenda", "events", "meeting", "meetings", "appointment", "today", "tomorrow", "busy", "free", "google calendar", "outlook"]
+command = ["python3", "calendar_plugin.py"]
+command_windows = ["python", "calendar_plugin.py"]
+timeout_secs = 30
+
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/calendar"
+
+[[credits]]
+name = "Google Calendar"
+url = "https://calendar.google.com"
+note = "Reads your calendar through its secret iCal address."
+
+[[credits]]
+name = "Outlook.com / Microsoft 365"
+url = "https://outlook.live.com/calendar"
+note = "Reads a published (ICS) Outlook calendar."
+
+[[credits]]
+name = "iCalendar (RFC 5545)"
+url = "https://www.rfc-editor.org/rfc/rfc5545"
+note = "The calendar file format; parsed by the plugin's own small reader."
+
+[[tools]]
+name = "events_today"
+description = "List the user's calendar events for today."
+
+[[tools]]
+name = "events"
+description = "List the user's calendar events for a day, or for several days ahead."
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.day]
+type = "string"
+description = "today, tomorrow, a weekday like friday, or a date like 2026-12-24 (default today)"
+[tools.parameters.properties.days]
+type = "integer"
+minimum = 1
+maximum = 14
+description = "How many days to show, starting at day (default 1; 7 for the week)"
+
+[[tools]]
+name = "next_event"
+description = "Tell the user's next upcoming calendar event and when it starts."

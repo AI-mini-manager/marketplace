@@ -1,0 +1,4 @@
+# Per-user files created on the user's machine; never commit them.
+settings.json
+location_cache.json
+__pycache__/

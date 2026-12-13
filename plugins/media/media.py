@@ -319,7 +319,7 @@ def do_tool(tool, args):
 
 
 def main():
-    line = sys.stdin.readline()
+    line = sys.stdin.buffer.readline().decode("utf-8", "replace")
     req_id = None
     try:
         try:

@@ -9,7 +9,7 @@
 # A plugin's `name` here must match the `name` in its plugin.toml.
 
 name = "base"
-description = "Official base plugins: web search, media controls and Spotify."
+description = "Official base plugins for the Mini AI assistant."
 
 [[plugins]]
 name = "web"
@@ -28,6 +28,60 @@ name = "spotify"
 description = "Spotify: play your playlists, search, play songs, skip, see what's playing."
 path = "plugins/spotify"
 keywords = ["spotify", "music", "playlist", "song", "artist", "album"]
+
+[[plugins]]
+name = "reminders"
+description = "Timers and reminders with a pop-up and a sound"
+path = "plugins/reminders"
+keywords = ["timer", "reminder", "remind", "alarm", "countdown", "later", "minutes", "alert", "notify", "schedule"]
+
+[[plugins]]
+name = "notes"
+description = "Notes and to-do lists saved as markdown files"
+path = "plugins/notes"
+keywords = ["note", "notes", "write down", "remember", "todo", "to-do", "task", "checklist", "shopping list", "list"]
+
+[[plugins]]
+name = "launcher"
+description = "Open apps, websites, folders and files by name."
+path = "plugins/launcher"
+keywords = ["open", "launch", "start", "run", "app", "program", "website", "browser", "folder", "downloads", "documents", "desktop", "file", "find", "where is", "search files"]
+
+[[plugins]]
+name = "system"
+description = "Set exact volume and brightness, check battery, lock or sleep the PC."
+path = "plugins/system"
+keywords = ["volume", "sound level", "brightness", "screen", "battery", "charge", "lock", "sleep", "computer", "pc", "cpu", "memory", "ram", "disk space", "uptime"]
+
+[[plugins]]
+name = "clipboard"
+description = "Read what you copied, or copy an answer to the clipboard."
+path = "plugins/clipboard"
+keywords = ["clipboard", "copy", "paste", "copied", "what I copied", "summarize this", "translate this", "explain this", "copy that"]
+
+[[plugins]]
+name = "weather"
+description = "Current weather and forecasts for any city"
+path = "plugins/weather"
+keywords = ["weather", "forecast", "temperature", "rain", "umbrella", "sunny", "snow", "wind", "hot", "cold", "outside", "tomorrow", "week"]
+
+[[plugins]]
+name = "calculator"
+description = "Math, unit conversions and currency exchange"
+path = "plugins/calculator"
+keywords = ["calculate", "math", "plus", "minus", "times", "divided", "percent", "tip", "square root", "convert", "how many", "miles", "km", "pounds", "kg", "fahrenheit", "celsius", "currency", "exchange rate", "dollars", "euros"]
+
+[[plugins]]
+name = "calendar"
+description = "See what's on your Google or Outlook calendar today, tomorrow or this week."
+path = "plugins/calendar"
+keywords = ["calendar", "schedule", "agenda", "events", "meeting", "meetings", "appointment", "today", "tomorrow", "busy", "free", "google calendar", "outlook"]
+
+[[plugins]]
+name = "screenshot"
+description = "Ask about what's on your screen, or save a screenshot."
+path = "plugins/screenshot"
+keywords = ["screen", "screenshot", "look", "see", "what's on my screen", "read this", "this error", "window", "image", "capture", "print screen", "vision"]
 
 # Example of linking a plugin that lives in another repo:
 # [[plugins]]

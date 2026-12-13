@@ -1,0 +1,49 @@
+# Screenshot & Ask plugin (Python, standard library only).
+# Captures the primary screen and asks a vision model about it, or saves it.
+# Model: the assistant's own [model] from config.toml unless settings.json in
+# this folder sets one (the default text model often can't see images).
+# See README.md in this folder.
+name = "screenshot"
+display_name = "Screenshot & Ask"
+description = "Ask about what's on your screen, or save a screenshot."
+version = "0.1.0"
+keywords = ["screen", "screenshot", "look", "see", "what's on my screen", "read this", "this error", "window", "image", "capture", "print screen", "vision"]
+command = ["python3", "screenshot.py"]
+command_windows = ["python", "screenshot.py"]
+timeout_secs = 90
+
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/screenshot"
+
+[[credits]]
+name = "Ollama"
+url = "https://ollama.com"
+note = "Runs local vision models such as qwen2.5vl, gemma3 or llava through its OpenAI-compatible API."
+
+[[credits]]
+name = "Anthropic Messages API"
+url = "https://docs.anthropic.com/en/docs/build-with-claude/vision"
+note = "Optional: Claude models can answer questions about the screenshot."
+
+[[credits]]
+name = "OpenAI-compatible chat completions"
+url = "https://platform.openai.com/docs/guides/images-vision"
+note = "Optional: any OpenAI-compatible server or service with a vision model."
+
+[[tools]]
+name = "look_at_screen"
+description = "Look at the user's screen and answer a question about what is shown on it."
+[tools.parameters]
+type = "object"
+required = ["question"]
+[tools.parameters.properties.question]
+type = "string"
+description = "What to find out from the screen, e.g. What does this error say?"
+
+[[tools]]
+name = "save_screenshot"
+description = "Take a screenshot of the screen and save it as a picture file."
+direct_answer = true

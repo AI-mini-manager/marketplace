@@ -10,6 +10,23 @@ command = ["python3", "main.py"]
 command_windows = ["python", "main.py"]
 timeout_secs = 20
 
+display_name = "Web Search"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/web_search"
+
+[[credits]]
+name = "DuckDuckGo"
+url = "https://duckduckgo.com"
+note = "Default search results (HTML and lite pages)."
+
+[[credits]]
+name = "Brave Search API"
+url = "https://brave.com/search/api/"
+note = "Optional search backend when BRAVE_API_KEY is set."
+
 [[tools]]
 name = "search"
 description = "Search the web and return the top results as title, snippet and link."

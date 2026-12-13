@@ -628,7 +628,7 @@ def main():
         logout()
         return
     try:
-        line = sys.stdin.readline()
+        line = sys.stdin.buffer.readline().decode("utf-8", "replace")
     except Exception:
         line = ""
     if not line.strip():

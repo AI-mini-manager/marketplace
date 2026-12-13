@@ -1,0 +1,72 @@
+# Timers and reminders that pop up a notification with a sound when due.
+# Python standard library only. On Windows each reminder is a one-time Windows
+# Task Scheduler task, so it still fires after the assistant closes or the PC
+# restarts. Reminder data is kept in reminders.json in this folder.
+name = "reminders"
+description = "Timers and reminders with a pop-up and a sound"
+command = ["python3", "reminders.py"]
+command_windows = ["python", "reminders.py"]
+timeout_secs = 30
+version = "0.1.0"
+keywords = ["timer", "reminder", "remind", "alarm", "countdown", "later", "minutes", "alert", "notify", "schedule"]
+
+display_name = "Timers & Reminders"
+icon = "icon.png"
+readme = "README.md"
+authors = ["AI-mini-manager"]
+license = "MIT"
+homepage = "https://github.com/AI-mini-manager/marketplace/tree/main/plugins/reminders"
+
+[[tools]]
+name = "set_timer"
+description = "Start a countdown timer that rings when the time is up."
+direct_answer = true
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.minutes]
+type = "number"
+minimum = 0
+description = "Minutes on the timer, e.g. 5"
+[tools.parameters.properties.seconds]
+type = "number"
+minimum = 0
+description = "Seconds on the timer, e.g. 30 (can be combined with minutes)"
+[tools.parameters.properties.label]
+type = "string"
+description = "Optional name for the timer, e.g. pasta"
+
+[[tools]]
+name = "remind_me"
+description = "Remind the user about something later, after some minutes or at a clock time or date."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["message"]
+[tools.parameters.properties.message]
+type = "string"
+description = "What to remind about, e.g. call mom"
+[tools.parameters.properties.in_minutes]
+type = "number"
+minimum = 0
+description = "Remind after this many minutes, e.g. 30 (use this or 'at')"
+[tools.parameters.properties.at]
+type = "string"
+description = "Clock time like 17:30, or date and time like 2026-12-14T09:00 (use this or 'in_minutes')"
+
+[[tools]]
+name = "list_reminders"
+description = "List the timers and reminders that are still waiting to go off."
+direct_answer = true
+
+[[tools]]
+name = "cancel_reminder"
+description = "Cancel a timer or reminder by its number or by words from it."
+direct_answer = true
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.id]
+type = "integer"
+description = "The reminder number shown by list_reminders"
+[tools.parameters.properties.text]
+type = "string"
+description = "Words from the reminder or timer name, or 'all' to cancel everything"
