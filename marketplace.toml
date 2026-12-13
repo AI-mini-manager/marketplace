@@ -1,0 +1,43 @@
+# Base plugin marketplace for the Mini AI assistant.
+#
+# A marketplace is a git repo with this file at its root. It can list:
+#   - plugins stored in this repo        ([[plugins]] with `path`)
+#   - plugins that live in other repos   ([[plugins]] with `git`, optional `rev`, `subdir`)
+#   - other marketplaces to include      ([[marketplaces]] with `git`)
+# Every plugin folder holds a plugin.toml (see docs/PLUGINS.md in the assistant repo).
+# Optional `keywords` help the assistant's tool search find a plugin.
+# A plugin's `name` here must match the `name` in its plugin.toml.
+
+name = "base"
+description = "Official base plugins: web search, media controls and Spotify."
+
+[[plugins]]
+name = "web"
+description = "Search the web (DuckDuckGo, or Brave with an API key) and read pages."
+path = "plugins/web_search"
+keywords = ["search", "internet", "google", "lookup", "news", "website"]
+
+[[plugins]]
+name = "media"
+description = "Play, pause, skip and change volume in any music or video player using system media keys."
+path = "plugins/media"
+keywords = ["music", "pause", "play", "resume", "skip", "next song", "volume", "mute"]
+
+[[plugins]]
+name = "spotify"
+description = "Spotify: play your playlists, search, play songs, skip, see what's playing."
+path = "plugins/spotify"
+keywords = ["spotify", "music", "playlist", "song", "artist", "album"]
+
+# Example of linking a plugin that lives in another repo:
+# [[plugins]]
+# name = "weather"
+# description = "Weather forecasts"
+# git = "https://github.com/someone/weather-plugin"
+# rev = "main"        # optional branch, tag or commit
+# subdir = "."        # optional folder inside that repo
+
+# Example of including another marketplace:
+# [[marketplaces]]
+# git = "https://github.com/someone/their-marketplace"
+# rev = "main"        # optional

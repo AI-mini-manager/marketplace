@@ -1,0 +1,116 @@
+# Spotify plugin (Python, standard library only).
+# One-time setup: see README.md in this folder (needs your own free Spotify
+# developer app; playback control needs Spotify Premium).
+name = "spotify"
+description = "Spotify: play songs and your playlists, search, skip, see what's playing."
+version = "0.1.0"
+keywords = ["spotify", "music", "playlist", "song", "artist", "album"]
+command = ["python3", "spotify.py"]
+command_windows = ["python", "spotify.py"]
+timeout_secs = 20
+
+[[tools]]
+name = "play"
+description = "Play a song, artist, album or playlist on Spotify by name, or resume if no query."
+direct_answer = true
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.query]
+type = "string"
+description = "What to play. Leave out to resume."
+[tools.parameters.properties.kind]
+type = "string"
+enum = ["track", "artist", "album", "playlist"]
+description = "What the query names (default track)"
+
+[[tools]]
+name = "pause"
+description = "Pause Spotify."
+direct_answer = true
+
+[[tools]]
+name = "next"
+description = "Skip to the next song on Spotify."
+direct_answer = true
+
+[[tools]]
+name = "previous"
+description = "Go back to the previous song on Spotify."
+direct_answer = true
+
+[[tools]]
+name = "now_playing"
+description = "Tell which song is playing on Spotify now."
+
+[[tools]]
+name = "search"
+description = "Search Spotify and list results without playing."
+[tools.parameters]
+type = "object"
+required = ["query"]
+[tools.parameters.properties.query]
+type = "string"
+description = "Search words"
+[tools.parameters.properties.kind]
+type = "string"
+enum = ["track", "artist", "album", "playlist"]
+description = "What to search for (default track)"
+
+[[tools]]
+name = "my_playlists"
+description = "List the user's own Spotify playlists."
+
+[[tools]]
+name = "play_playlist"
+description = "Play one of the user's own Spotify playlists by name."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["name"]
+[tools.parameters.properties.name]
+type = "string"
+description = "Playlist name, or part of it"
+
+[[tools]]
+name = "play_liked"
+description = "Play the user's Liked Songs on Spotify."
+direct_answer = true
+
+[[tools]]
+name = "shuffle"
+description = "Turn Spotify shuffle on or off."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["state"]
+[tools.parameters.properties.state]
+type = "string"
+enum = ["on", "off"]
+
+[[tools]]
+name = "volume"
+description = "Set Spotify volume from 0 to 100."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["level"]
+[tools.parameters.properties.level]
+type = "integer"
+minimum = 0
+maximum = 100
+description = "Volume percent, 0-100"
+
+[[tools]]
+name = "queue"
+description = "Add a song to the Spotify queue to play next."
+direct_answer = true
+[tools.parameters]
+type = "object"
+required = ["query"]
+[tools.parameters.properties.query]
+type = "string"
+description = "Song name, optionally with artist"
+
+[[tools]]
+name = "devices"
+description = "List the devices Spotify can play on."

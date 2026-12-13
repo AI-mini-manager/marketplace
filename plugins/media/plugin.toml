@@ -1,0 +1,64 @@
+# Control whatever is playing (Spotify, YouTube in a browser, VLC...) with the
+# system media keys. Python standard library only.
+# Set MEDIA_PLUGIN_DRY_RUN=1 to report which key would be pressed instead of pressing it.
+name = "media"
+description = "Media playback and volume control"
+command = ["python3", "media.py"]
+command_windows = ["python", "media.py"]
+timeout_secs = 10
+version = "0.1.0"
+keywords = ["music", "pause", "play", "resume", "skip", "volume", "mute"]
+
+[[tools]]
+name = "play_pause"
+description = "Pause or resume whatever music or video is playing."
+direct_answer = true
+
+[[tools]]
+name = "next"
+description = "Skip to the next track."
+direct_answer = true
+
+[[tools]]
+name = "previous"
+description = "Go back to the previous track."
+direct_answer = true
+
+[[tools]]
+name = "stop"
+description = "Stop playback."
+direct_answer = true
+
+[[tools]]
+name = "volume_up"
+description = "Turn the system volume up."
+direct_answer = true
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.steps]
+type = "integer"
+minimum = 1
+maximum = 10
+description = "How many steps to raise the volume, 1-10 (default 2; one step is about 2%)"
+
+[[tools]]
+name = "volume_down"
+description = "Turn the system volume down."
+direct_answer = true
+[tools.parameters]
+type = "object"
+[tools.parameters.properties.steps]
+type = "integer"
+minimum = 1
+maximum = 10
+description = "How many steps to lower the volume, 1-10 (default 2; one step is about 2%)"
+
+[[tools]]
+name = "mute"
+description = "Mute or unmute the system sound."
+direct_answer = true
+
+[[tools]]
+name = "now_playing"
+description = "Tell which song or video is currently playing and in which app."
+direct_answer = true
